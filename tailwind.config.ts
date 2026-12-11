@@ -109,6 +109,12 @@ export default {
           "50%": { backgroundPosition: "100% 100%" },
           "100%": { backgroundPosition: "0% 0%" },
         },
+        "deriva": {
+          "0%, 100%": { transform: "translate(0, 0) scale(1)", opacity: "0.35" },
+          "25%": { transform: "translate(18vw, -14vh) scale(1.5)", opacity: "0.6" },
+          "50%": { transform: "translate(-12vw, 16vh) scale(0.75)", opacity: "0.3" },
+          "75%": { transform: "translate(-20vw, -10vh) scale(1.35)", opacity: "0.55" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -119,6 +125,7 @@ export default {
         "marquee": "marquee 25s linear infinite",
         "meteor": "meteor 5s linear infinite",
         "shine": "shine var(--duration) infinite linear",
+        "deriva": "deriva var(--duracion, 18s) ease-in-out infinite",
       },
     },
   },

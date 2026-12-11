@@ -2,7 +2,7 @@
  * Árbol de la app común al cliente y al servidor (prerender).
  * El router lo pone cada entrada: BrowserRouter en entry-client, StaticRouter en entry-server.
  */
-import { Suspense, useEffect, useRef } from 'react';
+import { Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
 import { Toaster } from "@/components/ui/sonner";
 import { HydrationBoundary, QueryClient, QueryClientProvider, type DehydratedState } from "@tanstack/react-query";
 import { Routes, Route, Navigate, Outlet, useLocation, useParams } from "react-router-dom";
@@ -22,6 +22,7 @@ import { isCapinChatEnabled, isSimulatorsEnabled } from "./lib/featureFlags";
 import CapinBubble from "./components/capin/CapinBubble";
 import { trackAttribution } from "./lib/attribution";
 import { lazyPage } from "./lib/lazy-page";
+import { debeMostrarModalTb } from "./lib/team-building-modal";
 
 // Páginas: cada una en su propio chunk (Fase 6). Index va en el bundle principal porque es la
 // entrada más visitada y su LCP no debe esperar otra descarga.
@@ -50,6 +51,7 @@ const SedeDetail = lazyPage(() => import("./pages/SedeDetail"));
 const FranquiciaSence = lazyPage(() => import("./pages/FranquiciaSence"));
 const PreguntasFrecuentes = lazyPage(() => import("./pages/PreguntasFrecuentes"));
 const TourVirtual = lazyPage(() => import("./pages/TourVirtual"));
+const TeamBuilding2026 = lazyPage(() => import("./pages/TeamBuilding2026"));
 // Vista oculta (sin enlaces, noindex): Capin a pantalla completa con voz, para eventos.
 const Forede = lazyPage(() => import("./pages/Forede"));
 
@@ -143,6 +145,7 @@ export const routeDefinitions = [
   { path: 'franquicia-sence', element: <FranquiciaSence /> },
   { path: 'preguntas-frecuentes', element: <PreguntasFrecuentes /> },
   { path: 'tour-virtual', element: <TourVirtual /> },
+  { path: 'team-building-2026', element: <TeamBuilding2026 /> },
   { path: 'relator-trabaja-con-nosotros', element: <BeRelator /> },
   { path: 'noticias', element: <Blog /> },
   { path: 'noticias/:slug', element: <ArticleDetail /> },
@@ -213,6 +216,24 @@ export const AppRoutes = () => (
 );
 
 /** Botones flotantes. La vista /forede (Capin a pantalla completa) no los lleva. */
+/**
+ * Modal de entrada de diciembre (Team Building 2026). Se decide una sola vez, al entrar al sitio y en
+ * el cliente; el componente (con su video) se descarga solo si corresponde mostrarlo.
+ */
+const TeamBuildingModalGate = () => {
+  const { pathname, search } = useLocation();
+  const entrada = useRef({ pathname, search });
+  const [Modal, setModal] = useState<ComponentType | null>(null);
+  useEffect(() => {
+    if (!debeMostrarModalTb(entrada.current.pathname, entrada.current.search)) return;
+    const espera = setTimeout(() => {
+      void import('./components/TeamBuildingModal').then((m) => setModal(() => m.default));
+    }, 1800);
+    return () => clearTimeout(espera);
+  }, []);
+  return Modal ? <Modal /> : null;
+};
+
 const Flotantes = () => {
   const { pathname } = useLocation();
   if (/^\/[a-z]{2}\/forede\/?$/.test(pathname)) return null;
@@ -245,6 +266,7 @@ export const AppShell = ({ queryClient, helmetContext, dehydratedState }: AppShe
         <RouteMeta />
         <AppRoutes />
         <CookieBanner />
+        <TeamBuildingModalGate />
       </HydrationBoundary>
     </QueryClientProvider>
   </HelmetProvider>

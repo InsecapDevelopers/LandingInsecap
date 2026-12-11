@@ -32,6 +32,7 @@ export const resources = {
           team: 'Nuestro Equipo',
           experience: 'Experiencia y Respaldo',
           culture: 'Equipo Honor y Felicidad',
+          teamBuilding: 'Team Building 2026',
           quality: 'Política de Calidad',
           contact: 'Contacto',
           instructor: '¿Quieres ser Facilitador?',
@@ -231,6 +232,10 @@ export const resources = {
             title: 'Tour virtual de la Casa Matriz Calama',
             description: 'Recorre por dentro la Casa Matriz de INSECAP en Calama: recepción, salas de clases, sala de computación, sala de simulación y talleres de práctica.',
           },
+          'team-building-2026': {
+            title: 'Team Building 2026 en un domo en Concepción',
+            description: 'Así fue el Team Building 2026 de INSECAP en un domo en Concepción: capacitación del personal, premiación al equipo interno y actividades al aire libre.',
+          },
           'preguntas-frecuentes': {
             title: 'Preguntas frecuentes sobre cursos y SENCE',
             description: 'Respuestas sobre INSECAP: qué es una OTEC, franquicia SENCE, duración de trabajo en altura, cursos con estándar Codelco, cursos en terreno y e-learning.',
@@ -325,6 +330,20 @@ export const resources = {
         flexible: 'Flexibilidad Horaria',
         flexibleDesc: 'Estudia a tu propio ritmo con opciones presenciales, online e híbridas.',
         viewCatalog: 'Ver Catálogo',
+      },
+      teamBuilding: {
+        kicker: 'Team Building 2026 · Concepción',
+        title: 'Fuera del aula, en un domo en Concepción',
+        text: 'Cinco equipos, cinco países y un domo en Concepción: así vivimos la capacitación del personal, los premios al equipo interno y la aventura al aire libre.',
+        cta: 'Vive el Team Building 2026',
+        modal: {
+          badge: 'Diciembre 2026',
+          title: 'Vive el Team Building de INSECAP',
+          text: 'Cinco equipos, cinco países y un domo en Concepción: capacitación, premios y aire libre. Así seguimos Creciendo Juntos.',
+          cta: 'Ver la experiencia',
+          later: 'Ahora no',
+          close: 'Cerrar',
+        },
       },
       catalog: {
         title: 'Explora nuestros cursos',
@@ -475,6 +494,7 @@ export const resources = {
           team: 'Our team',
           experience: 'Experience and trust',
           culture: 'Honor and Happiness team',
+          teamBuilding: 'Team Building 2026',
           quality: 'Quality policy',
           contact: 'Contact',
           instructor: 'Become an Instructor',
@@ -671,6 +691,10 @@ export const resources = {
             title: 'Virtual tour of the Calama head office',
             description: 'Walk through the INSECAP head office in Calama, Chile: reception, classrooms, computer lab, simulation room and hands-on training workshops for courses.',
           },
+          'team-building-2026': {
+            title: 'Team Building 2026 at a dome in Concepción',
+            description: 'How INSECAP held its Team Building 2026 at a dome in Concepción, Chile: staff training, awards for the internal team and outdoor activities by teams.',
+          },
           'preguntas-frecuentes': {
             title: 'FAQ about courses and SENCE',
             description: 'Answers about INSECAP: what an OTEC is, the SENCE tax incentive, work at height course length, Codelco-standard courses, on-site training and e-learning.',
@@ -765,6 +789,20 @@ export const resources = {
         flexible: 'Flexible Schedule',
         flexibleDesc: 'Study at your own pace with in-person, online and hybrid options.',
         viewCatalog: 'View Catalog',
+      },
+      teamBuilding: {
+        kicker: 'Team Building 2026 · Concepción',
+        title: 'Outside the classroom, in a dome in Concepción',
+        text: 'Five teams, five countries and a dome in Concepción, Chile: how we lived staff training, awards for our internal team and the outdoor adventure (in Spanish).',
+        cta: 'Explore Team Building 2026',
+        modal: {
+          badge: 'December 2026',
+          title: 'Experience the INSECAP Team Building',
+          text: 'Five teams, five countries and a dome in Concepción, Chile: training, awards and the outdoors. That is how we keep Growing Together (in Spanish).',
+          cta: 'See the experience',
+          later: 'Not now',
+          close: 'Close',
+        },
       },
       catalog: {
         title: 'Explore our courses',
@@ -915,6 +953,7 @@ export const resources = {
           team: 'Nossa equipe',
           experience: 'Experiência e respaldo',
           culture: 'Equipe Honra e Felicidade',
+          teamBuilding: 'Team Building 2026',
           quality: 'Política de qualidade',
           contact: 'Contato',
           instructor: 'Quer ser instrutor?',
@@ -1111,6 +1150,10 @@ export const resources = {
             title: 'Tour virtual da sede central em Calama',
             description: 'Conheça por dentro a sede central da INSECAP em Calama, Chile: recepção, salas de aula, sala de informática, sala de simulação e oficinas de prática.',
           },
+          'team-building-2026': {
+            title: 'Team Building 2026 em um domo em Concepción',
+            description: 'Como foi o Team Building 2026 da INSECAP em um domo em Concepción, Chile: capacitação da equipe, premiação interna e atividades ao ar livre por equipes.',
+          },
           'preguntas-frecuentes': {
             title: 'Perguntas frequentes sobre cursos e SENCE',
             description: 'Respostas sobre a INSECAP: o que é uma OTEC, franquia SENCE, duração do curso de trabalho em altura, padrão Codelco, cursos no local e e-learning.',
@@ -1205,6 +1248,20 @@ export const resources = {
         flexible: 'Flexibilidade de Horário',
         flexibleDesc: 'Estude no seu próprio ritmo com opções presenciais, online e híbridas.',
         viewCatalog: 'Ver Catálogo',
+      },
+      teamBuilding: {
+        kicker: 'Team Building 2026 · Concepción',
+        title: 'Fora da sala de aula, em um domo em Concepción',
+        text: 'Cinco equipes, cinco países e um domo em Concepción, no Chile: como vivemos a capacitação da equipe, os prêmios internos e a aventura ao ar livre (em espanhol).',
+        cta: 'Conheça o Team Building 2026',
+        modal: {
+          badge: 'Dezembro 2026',
+          title: 'Viva o Team Building da INSECAP',
+          text: 'Cinco equipes, cinco países e um domo em Concepción, no Chile: capacitação, prêmios e ar livre. Assim seguimos Crescendo Juntos (em espanhol).',
+          cta: 'Ver a experiência',
+          later: 'Agora não',
+          close: 'Fechar',
+        },
       },
       catalog: {
         title: 'Explore nossos cursos',

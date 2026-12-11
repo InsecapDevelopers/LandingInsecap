@@ -77,6 +77,7 @@ export const PAGE_SOURCES: Record<string, string[]> = {
   'franquicia-sence': ['src/pages/FranquiciaSence.tsx'],
   'preguntas-frecuentes': ['src/pages/PreguntasFrecuentes.tsx', CURSOS_SEO, SEDES],
   'tour-virtual': ['src/pages/TourVirtual.tsx', 'src/data/tour-virtual.ts', SEDES],
+  'team-building-2026': ['src/pages/TeamBuilding2026.tsx', 'src/data/team-building-2026.ts'],
   noticias: ['src/pages/Blog.tsx'],
   'noticias/:slug': [],
 };

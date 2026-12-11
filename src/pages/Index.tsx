@@ -17,6 +17,7 @@ import SimulatorBanner from '@/components/SimulatorBanner';
 import OpenCourseOffer from '@/components/OpenCourseOffer';
 import WaveDivider from '@/components/WaveDivider';
 import SapMineralsBanner from '@/components/SapMineralsBanner';
+import TeamBuildingTeaser from '@/components/TeamBuildingTeaser';
 import { isOpenCourseOfferEnabled, isSimulatorsEnabled } from '@/lib/featureFlags';
 
 // Swiper (DuaSection) va en su propio chunk, fuera de la carga inicial (Fase 6). El prerender lo
@@ -35,6 +36,8 @@ const Index = () => {
         <VideoHero />
         {/* Fondo unificado: hero → acreditaciones → noticias fluyen sobre un mismo gradiente */}
         <div className="relative overflow-hidden bg-gradient-to-b from-[hsl(210,20%,98%)] via-white to-gray-50">
+          {/* Acceso a la página de campaña del Team Building 2026 (el video carga al entrar en pantalla). */}
+          <TeamBuildingTeaser />
           <Hero />
           <AccreditationsStrip />
           {/* Especialidad prioritaria: bajo los sellos Codelco/CCM, antes de la oferta mensual */}

@@ -102,6 +102,7 @@ export const seoRoutes: SeoRoute[] = [
   datos('preguntas-frecuentes'),
   // TODO: indexable cuando INSECAP valide los nombres y textos de las estaciones (src/data/tour-virtual.ts).
   datos('tour-virtual', true, { indexable: false }),
+  datos('team-building-2026'),
   datos('noticias'),
   datos('noticias/:slug'),
 

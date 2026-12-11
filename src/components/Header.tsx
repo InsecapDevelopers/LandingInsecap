@@ -34,7 +34,8 @@ type NavItem = {
   }[];
 };
 
-const Header = () => {
+/** `solido`: barra de color desde el inicio, para páginas cuyo primer pliegue es claro (la transparente lleva texto blanco). */
+const Header = ({ solido = false }: { solido?: boolean } = {}) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   // Hover con margen: al salir de un ítem el submenú espera 150 ms antes de cerrarse, así el cursor
@@ -49,7 +50,8 @@ const Header = () => {
     closeTimer.current = setTimeout(() => setActiveDropdown(null), 150);
   };
   useEffect(() => () => clearTimeout(closeTimer.current), []);
-  const [isAtTop, setIsAtTop] = useState(true);
+  const [enLaCima, setIsAtTop] = useState(true);
+  const isAtTop = enLaCima && !solido;
   const { t } = useTranslation();
   const { localizedPath } = useLocalizedPath();
   const { pathname } = useLocation();
@@ -109,6 +111,7 @@ const Header = () => {
         { id: 'about-home', labelKey: 'header.nav.about', href: '/nosotros', isLink: true },
         { id: 'team', labelKey: 'header.nav.team', href: '/nuestro-equipo', isLink: true },
         { id: 'culture', labelKey: 'header.nav.culture', href: '/equipo-honor', isLink: true },
+        { id: 'team-building', labelKey: 'header.nav.teamBuilding', href: '/team-building-2026', isLink: true },
         { id: 'experience', labelKey: 'header.nav.experience', href: '/acreditaciones', isLink: true },
         { id: 'quality', labelKey: 'header.nav.quality', href: '/politica-calidad', isLink: true },
       ]
