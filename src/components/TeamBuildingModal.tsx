@@ -33,15 +33,6 @@ const palabra: Variants = {
   visible: (i: number) => ({ y: '0%', rotate: 0, transition: { duration: 0.9, ease: SALIDA, delay: 0.25 + i * 0.12 } }),
 };
 
-/** Puntos de los colores de los equipos que flotan sobre el video (posiciones fijas: render estable). */
-const PUNTOS = [
-  { x: '12%', y: '22%', t: 9, d: 0 },
-  { x: '78%', y: '16%', t: 11, d: 1.2 },
-  { x: '64%', y: '58%', t: 10, d: 0.6 },
-  { x: '28%', y: '64%', t: 12, d: 1.8 },
-  { x: '88%', y: '72%', t: 9.5, d: 0.9 },
-];
-
 const TeamBuildingModal = () => {
   const { t } = useTranslation();
   const { localizedPath } = useLocalizedPath();
@@ -87,30 +78,14 @@ const TeamBuildingModal = () => {
               <div className="relative h-[24svh] min-h-[10.5rem] shrink-0 overflow-hidden bg-[#0A1030] md:h-auto md:min-h-[34rem]">
                 <motion.div
                   className="absolute inset-0"
-                  initial={{ scale: 1.25 }}
+                  initial={{ scale: 1.06 }}
                   animate={{ scale: 1 }}
                   transition={{ duration: 1.6, ease: SALIDA }}
                 >
-                  <VideoLoop video={TB_VIDEO_JUEGO} hd={false} inmediato className="absolute inset-0" />
+                  {/* 720p de Spaces: el loop local (640×360) se ve borroso estirado en esta columna casi cuadrada. */}
+                  <VideoLoop video={TB_VIDEO_JUEGO} hd={720} inmediato className="absolute inset-0" />
                 </motion.div>
-                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0A1030]/90 via-[#0A1030]/10 to-[#0A1030]/30" />
-
-                {PUNTOS.map((punto, i) => (
-                  <motion.span
-                    key={i}
-                    aria-hidden="true"
-                    className="absolute h-3 w-3 rounded-full shadow-[0_0_18px_rgba(255,255,255,0.6)] md:h-3.5 md:w-3.5"
-                    style={{ left: punto.x, top: punto.y, backgroundColor: TB_EQUIPOS[i].franja }}
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={{ opacity: [0, 1, 1, 0.8, 1], scale: 1, y: [0, -18, 6, -10, 0], x: [0, 8, -6, 4, 0] }}
-                    transition={{
-                      opacity: { duration: 0.6, delay: 0.8 + punto.d * 0.3 },
-                      scale: { duration: 0.6, delay: 0.8 + punto.d * 0.3, ease: SALIDA },
-                      y: { duration: punto.t, repeat: Infinity, ease: 'easeInOut', delay: punto.d },
-                      x: { duration: punto.t * 1.3, repeat: Infinity, ease: 'easeInOut', delay: punto.d },
-                    }}
-                  />
-                ))}
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0A1030]/80 via-transparent to-transparent" />
 
                 <motion.span
                   className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold md:px-3.5 md:py-1.5 md:text-xs uppercase tracking-[0.12em] text-[#0D1C3F] md:left-6 md:top-6"
@@ -121,7 +96,7 @@ const TeamBuildingModal = () => {
                   {t('teamBuilding.modal.badge')}
                 </motion.span>
 
-                <p aria-hidden="true" className="absolute bottom-3 left-4 right-4 text-[clamp(1.9rem,8.5vw,4.75rem)] font-bold leading-[0.9] tracking-[-0.035em] text-white [text-shadow:0_4px_28px_rgba(0,0,0,0.5)] md:bottom-8 md:left-8">
+                <p aria-hidden="true" className="absolute bottom-3 left-4 right-4 text-[clamp(1.75rem,6vw,3.25rem)] font-bold leading-[0.9] tracking-[-0.035em] text-white [text-shadow:0_4px_28px_rgba(0,0,0,0.5)] md:bottom-8 md:left-8">
                   {['Creciendo', 'Juntos'].map((w, i) => (
                     <span key={w} className="block overflow-hidden pb-[0.06em]">
                       <motion.span className="block" custom={i} variants={palabra} initial="oculto" animate="visible">
