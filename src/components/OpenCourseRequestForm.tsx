@@ -8,7 +8,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from 'sonner';
 import { useLocalizedPath } from '@/hooks/use-localized-path';
 import { formatRut } from '@/lib/insecapUtils';
-import { getSessionsWithoutCalendar } from '@/lib/openCourses';
+import { diasCortos, getSessionsWithoutCalendar } from '@/lib/openCourses';
 import { openCoursesQuery } from '@/lib/queries';
 import { getAttributionPayload } from '@/lib/attribution';
 import { Link } from 'react-router-dom';
@@ -26,6 +26,10 @@ interface CursoParticular {
   fechaInicio: string;
   fechaTermino: string;
   valorMaximoPorPersona: number;
+  /** Sede del curso abierto: si viene, la ciudad del formulario queda fija en ella. */
+  ciudadId?: number | null;
+  /** Días de clases ("yyyy-MM-dd"); el período solo no dice cuándo se dicta. */
+  dias?: string[];
 }
 
 // Este formulario habla con el TMS Plus (api-plus.insecap.cl), no con el TMS clásico.
@@ -44,13 +48,10 @@ const formatDate = (iso: string) => {
 // Sentinel: ningún curso real usa este id. Al elegirlo se pide texto libre en vez de idCalendarizacionAbierta.
 const CURSO_NO_LISTADO = '-1';
 
-// Fechas ofertadas que todavía no tienen calendarización en el TMS (getSessionsWithoutCalendar).
-// Se listan igual para que se puedan solicitar; viajan como texto libre (cursoInteres), no como
-// idCalendarizacionAbierta.
-//
-// OJO: una fecha así NO genera interesado en el R08 del TMS — el backend solo lo crea cuando
-// llega un idCalendarizacionAbierta real (ContactoPublicoController). Al cargar en el TMS el
-// "N° de curso abierto (R02)" de esa fecha (Gestión Página Web > Cursos Abiertos), desaparece de esta lista.
+// Fechas ofertadas que no vienen de un curso abierto del R02 (getSessionsWithoutCalendar): las cargadas
+// a mano en Gestión Página Web > Cursos Abiertos. Se listan igual para que se puedan solicitar; viajan
+// como texto libre (cursoInteres) con el código WEB-* y el TMS crea el interesado en el R08 en el grupo
+// de ese código. Las fechas del R02 con visto bueno llegan con su id y se inscriben a ese curso abierto.
 
 // Aclaraciones por calendarización (id que entrega /cursos-particulares). Para cursos cuya
 // distribución horaria no se deduce de las fechas del select.
@@ -163,6 +164,14 @@ const OpenCourseRequestForm = ({
     const match = ciudades.find((c) => c.nombre.toLowerCase() === ciudadDelCurso.toLowerCase());
     if (match) setFormData((prev) => ({ ...prev, ciudadId: String(match.id) }));
   }, [ciudadDelCurso, ciudades]);
+
+  // Una fecha con curso abierto ya tiene sede: la ciudad es esa y no se elige.
+  // Solo si está en el catálogo: si no, el select quedaría bloqueado en «Selecciona...».
+  const ciudadR02 = cursos.find((c) => String(c.id) === formData.idCalendarizacionAbierta)?.ciudadId ?? null;
+  const ciudadDelCursoAbierto = ciudadR02 != null && ciudades.some((c) => c.id === ciudadR02) ? ciudadR02 : null;
+  useEffect(() => {
+    if (ciudadDelCursoAbierto != null) setFormData((prev) => ({ ...prev, ciudadId: String(ciudadDelCursoAbierto) }));
+  }, [ciudadDelCursoAbierto]);
 
   useEffect(() => {
     if (!showCursoSelect || !formData.modalidadEjecucion) {
@@ -465,7 +474,7 @@ const OpenCourseRequestForm = ({
           required
           // Si la ciudad fija no existe en el catálogo, se deja elegir: un select deshabilitado
           // salta el `required` y el backend responde 400 (CiudadId obligatorio).
-          disabled={!!fixedCiudadNombre && !!formData.ciudadId}
+          disabled={(!!fixedCiudadNombre && !!formData.ciudadId) || ciudadDelCursoAbierto != null}
           className="w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:border-blue-400 h-11 disabled:opacity-70 disabled:cursor-not-allowed"
         >
           <option value="">{content.selectPlaceholder}</option>
@@ -563,8 +572,10 @@ const OpenCourseRequestForm = ({
                   // El nombre va también en la opción: al cerrarse el select el optgroup
                   // no se ve y solo quedaría la fecha, sin decir de qué curso es.
                   <option key={curso.id} value={curso.id}>
-                    {nombreCurso} — {formatDate(curso.fechaInicio)} al{' '}
-                    {formatDate(curso.fechaTermino)}
+                    {nombreCurso} —{' '}
+                    {curso.dias && curso.dias.length > 0
+                      ? `clases ${diasCortos(curso.dias)} ${curso.dias[curso.dias.length - 1].slice(0, 4)}`
+                      : `${formatDate(curso.fechaInicio)} al ${formatDate(curso.fechaTermino)}`}
                   </option>
                 ))}
               </optgroup>

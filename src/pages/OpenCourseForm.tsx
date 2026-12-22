@@ -66,7 +66,7 @@ const OpenCourseForm = () => {
         </section>
       </main>
 
-      <Footer />
+      <Footer showContact={false} />
     </div>
   );
 };

@@ -6,6 +6,7 @@
 import assert from 'node:assert';
 import {
   toOpenCourse,
+  diasCortos,
   getUpcomingBatches,
   coursesForMonth,
   getSessionsWithoutCalendar,
@@ -348,5 +349,14 @@ for (const curso of OPEN_COURSES) {
 }
 assert.strictEqual(new Set(OPEN_COURSES.map((c) => c.webCode)).size, OPEN_COURSES.length);
 assert.ok(sel.every((s) => s.codigoCursoWeb?.startsWith('WEB-')));
+
+// Días de clases de un curso abierto del R02
+assert.strictEqual(diasCortos([]), '');
+assert.strictEqual(diasCortos(['2026-12-25']), '25 dic');
+assert.strictEqual(diasCortos(['2026-12-25', '2026-12-28', '2026-12-30']), '25, 28 y 30 dic');
+assert.strictEqual(diasCortos(['2026-12-30', '2027-01-02']), '30 dic y 2 ene');
+assert.strictEqual(diasCortos(['2026-12-25T00:00:00']), '25 dic');
+const conDias = toOpenCourse({ ...API[0], tandas: [{ ...API[0].tandas[1], fechas: [{ fecha: '2027-01-05', ciudad: null, idCalendarizacion: 500, dias: ['2027-01-05', '2027-01-07', '2027-01-09'] }] }] });
+assert.strictEqual(conDias.batches[0].sessions[0].label, '05-01-2027 (3 días: 5, 7 y 9 ene)');
 
 console.log('openCourses: OK');

@@ -58,8 +58,23 @@ export interface ApiCursoAbierto {
   modalidadId: '1' | '2';
   ubicacion: string | null;
   nota: string | null;
-  tandas: { mes: string; imagen: string; fechas: { fecha: string; ciudad: string | null; idCalendarizacion: number | null }[] }[];
+  tandas: { mes: string; imagen: string; fechas: { fecha: string; ciudad: string | null; idCalendarizacion: number | null; dias?: string[] | null }[] }[];
 }
+
+const MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
+
+/**
+ * Los días de clases de un curso abierto en corto ("25, 28 y 30 dic"; "30 dic y 2 ene"): el mes va una vez por tramo.
+ * ponytail: en español en los tres idiomas, como la aclaración del curso.
+ */
+export const diasCortos = (dias: string[]) => {
+  const partes = dias.map((d, i) => {
+    const [, m, dd] = d.slice(0, 10).split('-');
+    const ultimoDelMes = i === dias.length - 1 || dias[i + 1].slice(0, 10).split('-')[1] !== m;
+    return `${Number(dd)}${ultimoDelMes ? ` ${MESES_CORTOS[Number(m) - 1]}` : ''}`;
+  });
+  return partes.length > 1 ? `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}` : partes[0] ?? '';
+};
 
 /**
  * Sin calendarización la fecha no tiene id en el TMS: se arma uno negativo y estable (curso + fecha +
@@ -85,7 +100,8 @@ export const toOpenCourse = (c: ApiCursoAbierto): OpenCourse => ({
     sessions: t.fechas.map((f) => ({
       id: sessionId(c.id, f),
       date: f.fecha,
-      label: f.fecha.split('-').reverse().join('-'),
+      // RQ-WEB-19: un curso abierto de varios días dice cuáles son; la fecha es su primer día de clases.
+      label: f.fecha.split('-').reverse().join('-') + (f.dias && f.dias.length > 1 ? ` (${f.dias.length} días: ${diasCortos(f.dias)})` : ''),
       city: f.ciudad ?? undefined,
     })),
   })),
