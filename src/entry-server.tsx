@@ -27,6 +27,7 @@ import {
   newsListQuery,
   openCoursesQuery,
   teamQuery,
+  codelcoRfQuery,
 } from "./lib/queries";
 import {
   buildSeoRouteUrl,
@@ -145,6 +146,11 @@ export async function prefetchRoute(url: string, queryClient: QueryClient): Prom
 
   if (match("/cursos-abiertos") || match("/formulario/cursos-abiertos")) {
     await prefetchShared(queryClient, openCoursesQuery());
+    return;
+  }
+
+  if (match("/codelco")) {
+    await prefetchShared(queryClient, codelcoRfQuery());
     return;
   }
 

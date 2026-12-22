@@ -17,6 +17,7 @@ import SimulatorBanner from '@/components/SimulatorBanner';
 import OpenCourseOffer from '@/components/OpenCourseOffer';
 import WaveDivider from '@/components/WaveDivider';
 import SapMineralsBanner from '@/components/SapMineralsBanner';
+import CodelcoBanner from '@/components/CodelcoBanner';
 import TeamBuildingTeaser from '@/components/TeamBuildingTeaser';
 import { isOpenCourseOfferEnabled, isSimulatorsEnabled } from '@/lib/featureFlags';
 
@@ -40,6 +41,7 @@ const Index = () => {
           <TeamBuildingTeaser />
           <Hero />
           <AccreditationsStrip />
+          <CodelcoBanner />
           {/* Especialidad prioritaria: bajo los sellos Codelco/CCM, antes de la oferta mensual */}
           <SapMineralsBanner />
           {isOpenCourseOfferEnabled && (

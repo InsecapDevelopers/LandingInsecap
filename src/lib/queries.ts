@@ -11,6 +11,7 @@ import { queryOptions } from '@tanstack/react-query';
 import { fetchAllNews, fetchNews, fetchNewsBySlug } from './newsData';
 import { fetchOpenCourses } from './openCourses';
 import { fetchTeam } from './teamData';
+import { fetchCodelcoRf } from '../data/codelco-rf';
 
 /** Noticias por página en /noticias (Blog). */
 export const NEWS_PER_PAGE = 12;
@@ -23,6 +24,7 @@ export const queryKeys = {
   newsArticle: (slug: string) => ['news', 'article', slug] as const,
   openCourses: () => ['open-courses'] as const,
   team: () => ['team'] as const,
+  codelcoRf: () => ['codelco-rf'] as const,
 };
 
 export const newsListQuery = (page: number, perPage: number) =>
@@ -57,4 +59,11 @@ export const teamQuery = () =>
   queryOptions({
     queryKey: queryKeys.team(),
     queryFn: fetchTeam,
+  });
+
+/** Cursos RF Codelco (/codelco), de la matriz del TMS Plus. */
+export const codelcoRfQuery = () =>
+  queryOptions({
+    queryKey: queryKeys.codelcoRf(),
+    queryFn: fetchCodelcoRf,
   });

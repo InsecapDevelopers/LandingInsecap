@@ -50,6 +50,7 @@ const CursoCategoria = lazyPage(() => import("./pages/CursoCategoria"));
 const SedeDetail = lazyPage(() => import("./pages/SedeDetail"));
 const FranquiciaSence = lazyPage(() => import("./pages/FranquiciaSence"));
 const PreguntasFrecuentes = lazyPage(() => import("./pages/PreguntasFrecuentes"));
+const CursosCodelco = lazyPage(() => import("./pages/CursosCodelco"));
 const TourVirtual = lazyPage(() => import("./pages/TourVirtual"));
 const TeamBuilding2026 = lazyPage(() => import("./pages/TeamBuilding2026"));
 // Vista oculta (sin enlaces, noindex): Capin a pantalla completa con voz, para eventos.
@@ -123,6 +124,7 @@ export const routeDefinitions = [
   { path: 'cursos/:slug', element: <CursoFicha /> },
   { path: 'cursos-abiertos', element: <OpenCoursesCatalog /> },
   { path: 'sap-pm', element: <SapSpecialty /> },
+  { path: 'codelco', element: <CursosCodelco /> },
   ...(isSimulatorsEnabled
     ? [
       { path: 'simuladores', element: <SimulatorCatalog /> },

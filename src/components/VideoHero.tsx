@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ChevronDown, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ChevronDown, MapPin, ShieldCheck } from 'lucide-react';
+import { useLocalizedPath } from '@/hooks/use-localized-path';
 import type { CSSProperties } from 'react';
 import { DiaTextReveal } from '@/components/ui/dia-text-reveal';
 import { isOpenCourseOfferEnabled } from '@/lib/featureFlags';
@@ -71,6 +73,7 @@ const VideoHero = () => {
   }, [i18n.resolvedLanguage, t]);
 
   // últimas 2 palabras del H1 en gradiente
+  const { localizedPath, locale } = useLocalizedPath();
   const h1Words = heroPhrase.h1.split(' ');
   const h1Head = h1Words.slice(0, -2).join(' ');
   const h1Tail = h1Words.slice(-2).join(' ');
@@ -130,6 +133,14 @@ const VideoHero = () => {
       >
         {/* initial={false}: el H1 y la píldora están sobre el pliegue y deben verse en el HTML
             prerenderizado (LCP y bots sin JS), no aparecer con opacity 0 hasta hidratar. */}
+        {/* Sello en chico sobre el título: lleva a los cursos RF (/codelco). */}
+        <Link
+          to={localizedPath('/codelco')}
+          className="mb-5 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-sky-200 hover:text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]"
+        >
+          <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+          {{ es: 'OTEC acreditada por Codelco', en: 'Codelco-accredited OTEC', pt: 'OTEC acreditada pela Codelco' }[locale]}
+        </Link>
         <motion.h1
           initial={false}
           animate={{ opacity: 1, y: 0 }}

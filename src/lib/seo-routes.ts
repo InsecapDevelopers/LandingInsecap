@@ -100,6 +100,8 @@ export const seoRoutes: SeoRoute[] = [
   // TODO: indexable cuando INSECAP valide el contenido (sección 4, punto 6).
   datos('franquicia-sence', true, { indexable: false }),
   datos('preguntas-frecuentes'),
+  // Cursos RF con estándar Codelco: destino de la campaña Google Ads "Codelco RF".
+  datos('codelco'),
   // TODO: indexable cuando INSECAP valide los nombres y textos de las estaciones (src/data/tour-virtual.ts).
   datos('tour-virtual', true, { indexable: false }),
   datos('team-building-2026'),

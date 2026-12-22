@@ -168,6 +168,10 @@ export const resources = {
             title: 'Acreditaciones: SENCE, NCh 2728 e ISO 9001',
             description: 'INSECAP es OTEC acreditada por SENCE (Resolución N° 12208), certificada en NCh 2728:2015 e ISO 9001:2015 y acreditada por Codelco para capacitar en Chile.',
           },
+          codelco: {
+            title: 'Cursos RF Codelco: riesgos de fatalidad',
+            description: 'Cursos RF de Codelco en INSECAP, OTEC acreditada por Codelco: izaje, espacios confinados, trabajo en altura y más, para Codelco y empresas mandantes.',
+          },
           'sap-pm': {
             title: 'Curso SAP S/4HANA PM para mantenimiento',
             description: 'Especialidad SAP S/4HANA PM para mantenimiento en minería e industria: 9 cursos, 162 h y práctica en plataforma propia. Calama, Antofagasta y online.',
@@ -627,6 +631,10 @@ export const resources = {
             title: 'Accreditations: SENCE, NCh 2728 and ISO 9001',
             description: 'INSECAP is an OTEC accredited by SENCE (Resolution No. 12208), certified under NCh 2728:2015 and ISO 9001:2015, and accredited by Codelco in Chile.',
           },
+          codelco: {
+            title: 'Codelco RF courses: fatality risk training',
+            description: 'Codelco RF (fatality risk) courses at INSECAP, a Codelco-accredited OTEC: lifting, confined spaces, work at height and more, for Codelco and contractors.',
+          },
           'sap-pm': {
             title: 'SAP S/4HANA PM training for maintenance',
             description: 'SAP S/4HANA PM training for mining and industrial maintenance teams: 9 courses, 162 h and practice on our own platform. Calama, Antofagasta and online.',
@@ -1085,6 +1093,10 @@ export const resources = {
           acreditaciones: {
             title: 'Acreditações: SENCE, NCh 2728 e ISO 9001',
             description: 'A INSECAP é OTEC acreditada pelo SENCE (Resolução N° 12208), certificada nas normas NCh 2728:2015 e ISO 9001:2015 e acreditada pela Codelco no Chile.',
+          },
+          codelco: {
+            title: 'Cursos RF Codelco: riscos de fatalidade',
+            description: 'Cursos RF da Codelco na INSECAP, OTEC acreditada pela Codelco: içamento, espaços confinados, trabalho em altura e mais, para Codelco e contratadas.',
           },
           'sap-pm': {
             title: 'Curso SAP S/4HANA PM para manutenção',

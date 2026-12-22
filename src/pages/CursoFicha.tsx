@@ -19,6 +19,7 @@ import { sedes } from '@/data/sedes';
 import { useLocalizedPath } from '@/hooks/use-localized-path';
 import { resolveLegacyPath } from '@/lib/legacy-redirects';
 import { buildCourseJsonLd, buildFaqJsonLd, courseFaqId } from '@/lib/jsonld';
+import { getRfDeFicha, SELLO_CODELCO } from '@/data/codelco-rf';
 
 const FichaRow = ({ label, children }: { label: string; children: React.ReactNode }) => (
   <tr className="border-b border-border last:border-0">
@@ -53,6 +54,7 @@ const CursoFicha = () => {
   // "Genérico" no es un estándar de cliente: la fila solo lista los de las mineras y empresas.
   const estandares = getEstandaresVisibles(tema).filter((estandar) => estandar !== 'Genérico');
   const relacionados = getRelatedCursos(curso, 3);
+  const rfs = getRfDeFicha(curso.slug);
   const quotePath = `${localizedPath('/contacto')}?origen=cursos&curso=${encodeURIComponent(tema.tema)}`;
   const seoMeta = getCursoSeoMeta(curso);
   // Course + FAQPage (Fase 4): solo datos reales; la FAQ sin las respuestas pendientes.
@@ -171,6 +173,20 @@ const CursoFicha = () => {
                 decoding="async"
                 className="aspect-[16/10] w-full rounded-xl border border-border object-cover shadow-sm"
               />
+            )}
+            {rfs.length > 0 && (
+              <Link
+                to={localizedPath('/codelco')}
+                className="flex items-center gap-4 rounded-xl border border-insecap-blue/30 bg-insecap-blue/5 p-4 transition-colors hover:border-insecap-blue"
+              >
+                <img src={SELLO_CODELCO.src} alt={SELLO_CODELCO.alt} width={SELLO_CODELCO.width} height={SELLO_CODELCO.height} loading="lazy" className="h-16 w-auto shrink-0" />
+                <span className="text-sm">
+                  <span className="block font-bold text-foreground">Disponible como {rfs.join(' / ')} Codelco</span>
+                  <span className="mt-1 flex items-center gap-1 font-semibold text-insecap-blue">
+                    Ver todos los cursos RF <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </span>
+              </Link>
             )}
             <Card>
               <CardHeader>
