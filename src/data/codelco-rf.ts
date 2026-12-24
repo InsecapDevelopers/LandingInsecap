@@ -10,8 +10,6 @@ export interface CursoRf {
   nombre: string;
   /** Cursos listos para vender (puede venir vacío). */
   cursos: string[];
-  /** Ficha /cursos/:slug del tema relacionado, si existe. */
-  ficha?: { slug: string; titulo: string };
 }
 
 interface ApiRf {
@@ -20,21 +18,25 @@ interface ApiRf {
   cursos: string[];
 }
 
-/** Ficha del sitio por número de RF (los temas de cursos.json con estándar Codelco). */
-const FICHA_POR_RF: Record<string, { slug: string; titulo: string }> = {
-  '01': { slug: 'aislacion-y-bloqueo-loto', titulo: 'Aislación y Bloqueo (LOTO)' },
-  '02': { slug: 'trabajo-en-altura', titulo: 'Trabajo en Altura' },
-  '03': { slug: 'izaje-y-cargas-suspendidas', titulo: 'Izaje y Cargas Suspendidas' },
-  '06': { slug: 'incendio-y-emergencias', titulo: 'Incendio y Emergencias' },
-  '10': { slug: 'manejo-defensivo-y-conduccion-segura', titulo: 'Manejo Defensivo' },
-  '11': { slug: 'espacios-confinados', titulo: 'Espacios Confinados' },
-};
-
 /** "RF 03 Maniobras de izaje" → código "RF 03" y nombre "Maniobras de izaje". */
 const separar = (nombre: string) => {
   const m = /^(RF\s*\d+(?:\s*y\s*\d+)?)\s+(.+)$/i.exec(nombre.trim());
   return m ? { codigo: m[1], nombre: m[2] } : { codigo: nombre, nombre };
 };
+
+const CONECTORES = new Set(['De', 'Del', 'En', 'El', 'La', 'Las', 'Los', 'Y', 'A', 'Para', 'Con']);
+
+/**
+ * Nombre del curso para mostrar: sin el código RF que ya lleva la tarjeta ("RF06 Incendio",
+ * "RF18-RF19 Planchoneo…") y con los conectores en minúscula ("Maniobras De Izaje").
+ */
+const limpiarCurso = (curso: string) =>
+  curso
+    .trim()
+    .replace(/^RF\s*\d+(?:\s*(?:y|-)\s*(?:RF\s*)?\d+)?\s+/i, '')
+    .split(/\s+/)
+    .map((palabra, i) => (i > 0 && CONECTORES.has(palabra) ? palabra.toLowerCase() : palabra))
+    .join(' ');
 
 /** En dev va por el proxy de Vite, como el equipo. Lanza si falla: mejor cortar el prerender que publicar la página vacía. */
 export async function fetchCodelcoRf(): Promise<CursoRf[]> {
@@ -43,12 +45,15 @@ export async function fetchCodelcoRf(): Promise<CursoRf[]> {
   if (!res.ok) throw new Error(`Error al cargar los cursos RF Codelco: ${res.status}`);
   return ((await res.json()) as ApiRf[]).map((rf) => {
     const { codigo, nombre } = separar(rf.nombre);
-    const numero = /^RF\s*(\d+)$/i.exec(codigo)?.[1]?.padStart(2, '0');
-    return { codigo, nombre, cursos: rf.cursos, ficha: numero ? FICHA_POR_RF[numero] : undefined };
+    return { codigo, nombre, cursos: rf.cursos.map(limpiarCurso) };
   });
 }
 
-/** RF de cada ficha /cursos/:slug (temas con estándar Codelco en cursos.json). */
+/**
+ * RF del mismo tema que cada ficha /cursos/:slug. No son el mismo curso: la ficha resume el tema para
+ * todos los clientes (horas y modalidades de varios estándares) y el RF es el curso propio de Codelco.
+ * Por eso la ficha solo avisa que también se dictan, y las tarjetas de /codelco no enlazan fichas.
+ */
 const RF_POR_SLUG: Record<string, string[]> = {
   'aislacion-y-bloqueo-loto': ['RF 01'],
   'trabajo-en-altura': ['RF 02'],

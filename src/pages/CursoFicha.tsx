@@ -181,7 +181,7 @@ const CursoFicha = () => {
               >
                 <img src={SELLO_CODELCO.src} alt={SELLO_CODELCO.alt} width={SELLO_CODELCO.width} height={SELLO_CODELCO.height} loading="lazy" className="h-16 w-auto shrink-0" />
                 <span className="text-sm">
-                  <span className="block font-bold text-foreground">Disponible como {rfs.join(' / ')} Codelco</span>
+                  <span className="block font-bold text-foreground">También dictamos cursos {rfs.join(' y ')} para Codelco</span>
                   <span className="mt-1 flex items-center gap-1 font-semibold text-insecap-blue">
                     Ver todos los cursos RF <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>
